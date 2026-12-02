@@ -1,0 +1,16 @@
+{
+  "name": "tuvoyage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TuVoyage - organização de viagem em grupo: saldo, hospedagens, destinos, enquetes e notificações.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed-demo.js",
+    "test": "node --disable-warning=ExperimentalWarning scripts/smoke-test.js"
+  }
+}
