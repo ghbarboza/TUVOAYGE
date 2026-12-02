@@ -77,5 +77,3 @@ Precisa de um servidor Node 22+ com **disco persistente** (o banco e os arquivos
 
 - **Confirmação bancária real do Pix**: hoje a conferência é de consistência do comprovante (e o organizador sempre pode revogar). Prova de que o dinheiro entrou exige o extrato ou um PSP com webhook (Efí, Mercado Pago, Asaas...). O ponto de integração é `routes/money.js` (`checkReceipt`).
 - **Avisos com o app fechado**: hoje são avisos dentro do app e do navegador aberto. Próximo passo: Web Push (service worker) e e-mail/WhatsApp pelos mesmos pontos de `notify.js`.
-- **Para virar produto/CNPJ**: o esquema já é simples de multiplicar por viagem (adicionar `trip_id` nas tabelas e uma tabela de viagens e participações), migrar de SQLite para Postgres, login por e-mail/telefone com recuperação de senha, termos de uso e política de privacidade (LGPD: comprovantes Pix são dado pessoal), e cobrança.
-- Sem modo escuro; fontes vêm do Google Fonts (com fallback do sistema).
