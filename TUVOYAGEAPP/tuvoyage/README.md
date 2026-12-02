@@ -19,18 +19,6 @@ Sem o `seed`, o primeiro `npm start` cria o organizador e mostra no console o us
 
 Em **Grupo > Cadastrar amigo**: nome e usuário (sugerido automaticamente). O app gera uma senha provisória e uma mensagem de convite pronta (copiar ou abrir no WhatsApp). No primeiro acesso a pessoa é obrigada a escolher a própria senha. É o mesmo modelo de cadastro de promotores do Involves: quem administra cria o login, o usuário assume depois. O organizador também redefine senha, promove outro organizador e remove pessoas. O limite de pessoas é configurável (padrão 12, máximo 50).
 
-## O que cada exigência virou
-
-| Pedido | Como está implementado |
-|---|---|
-| Saldo do grupo atualizado por comprovante Pix | Envio de comprovante com valor, data, **ID da transação (E2E)**, chave do recebedor e arquivo. O servidor confere: formato do E2E (32 caracteres, data embutida válida), data do pagamento × data do ID, chave × chave do grupo, nome, arquivo anexado, duplicidade do ID, valor máximo. Tudo certo = **confirmado na hora** e o saldo muda para todos em tempo real. Qualquer divergência = "em conferência" e o organizador confirma ou recusa. Saldo = recebido confirmado − despesas do grupo. |
-| Links de hospedagem | Airbnb, Booking, Decolar e outros, com detecção do site e bloqueio de link duplicado. Preço total, noites, capacidade, foto e observações; custo por pessoa e por noite calculado. Status: em análise, finalista, escolhida, descartada. |
-| Notas e ranking por critério | 8 critérios (localização, custo-benefício, conforto, limpeza, comodidades, lazer e clima, cabe o grupo, segurança), nota de 0 a 5 em passos de 0,5, comentários, e **todos veem as notas de todos** (gráfico de bolinhas por critério). O painel de ranking permite combinar critérios, filtrar por site e nota mínima e ordenar por preço. |
-| Contas | Login e senha (scrypt), sessões em cookie HttpOnly, foto de perfil, limite de pessoas, papéis (organizador / participante). |
-| Passagens e destinos | Ver abaixo. |
-| Enquetes em tempo real | Prazo obrigatório, voto único ou múltiplo, resultado ao vivo (SSE), quem viu / quem votou, encerramento automático no prazo com aviso do resultado. |
-| Notificações | Sino dentro do app + aviso do navegador. Lembretes automáticos de enquete (48 h, 24 h, 6 h e 1 h antes, diferenciando "não viu" de "viu e não votou"), cobrança manual com um toque, avisos de parcela (vence em 3 dias, amanhã, hoje, atrasada 1, 3, 7... dias) e aviso ao organizador de atrasos. Só entre 8h e 21h, e nunca repete (chave de deduplicação). |
-| Painel principal | Painel de embarque: destino, data, hospedagem, caixa, enquetes e grupo, cada um com situação. Abaixo: o que falta **você** fazer, saldo e quem está em dia, enquetes abertas, melhores hospedagens, destinos e movimento do grupo. |
 
 ## Passagens: modelo, base de referência e monitoramento
 
